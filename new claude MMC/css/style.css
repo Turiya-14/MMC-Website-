@@ -56,9 +56,10 @@
   --signal:     #239AD5;
   --signal-dim: #0B6BAB;
   --acid:       #F05A2A;
-  --acid-dim:   #C1390E;
-  --mmc-blue:   #3F78B5;  /* sampled from the logo artwork */
-  --mmc-orange: #DB6234;
+  /* MMC brand palette (official codes): #FFFFFF, #F05A2A, #239AD5 and the
+     #239AD5 -> #0B6BAB gradient. The wordmark tokens alias the palette. */
+  --mmc-blue:   var(--signal);
+  --mmc-orange: var(--acid);
   --line-dark:  rgba(244,241,233,0.14);
   --line-light: rgba(10,16,23,0.14);
 
@@ -161,9 +162,9 @@ button{ font:inherit; background:none; border:none; cursor:pointer; color:inheri
   transition:transform .9s var(--ease);
 }
 .preloader.is-done{ transform:translateY(-100%); }
-.preloader-mark{ font-family:var(--font-brand); font-weight:600; font-size:clamp(28px,7vw,72px); display:flex; gap:.28em; flex-wrap:wrap; justify-content:center; text-transform:none; color:var(--signal); }
+.preloader-mark{ font-family:var(--font-display); font-weight:500; font-size:clamp(28px,7vw,72px); display:flex; gap:.28em; flex-wrap:wrap; justify-content:center; text-transform:none; color:var(--signal); }
 .preloader-word{ opacity:0.18; transition:opacity .2s linear; }
-.preloader-word.accent{ color:var(--acid); font-weight:800; }
+.preloader-word.accent{ color:var(--acid); font-weight:700; }
 .preloader-word.is-lit{ opacity:1; }
 .preloader-count{ font-family:var(--font-mono); font-size:14px; letter-spacing:.1em; color:var(--paper-dim); }
 .preloader-bar{ width:min(280px,60vw); height:2px; background:var(--line-dark); }
@@ -233,10 +234,11 @@ button{ font:inherit; background:none; border:none; cursor:pointer; color:inheri
   --cy:calc(var(--cy0) + (var(--cy1) - var(--cy0)) * var(--m));
   --core:min(42vmin, 440px);
   --big:calc(1 + (1 - var(--m)) * .22);  /* megaphone is larger in scene 1 */
-  --cream:#F4F1E9; --blue-1:#4E90D6; --blue-2:#1A4F8F;
+  /* blue flood = the brand gradient #239AD5 -> #0B6BAB */
+  --cream:#F4F1E9; --blue-1:var(--signal); --blue-2:var(--signal-dim);
   /* colours that cross-fade as the flood takes over */
   --on-stage:color-mix(in srgb, var(--cream) calc(var(--f) * 100%), var(--ink));
-  --ring:color-mix(in srgb, rgba(244,241,233,.6) calc(var(--f) * 100%), rgba(63,120,181,.45));
+  --ring:color-mix(in srgb, rgba(244,241,233,.6) calc(var(--f) * 100%), rgba(35,154,213,.45));
   position:relative; background:var(--paper); color:var(--ink);
 }
 .bc--live{ height:400vh; }
@@ -246,7 +248,7 @@ button{ font:inherit; background:none; border:none; cursor:pointer; color:inheri
 /* blue flood, poured out of the megaphone */
 .bc-flood{
   position:absolute; inset:0; z-index:0;
-  background:radial-gradient(110% 85% at calc(var(--cx) * 1%) calc(var(--cy) * 1%), var(--blue-1) 0%, #2F6CB3 45%, var(--blue-2) 100%);
+  background:radial-gradient(110% 85% at calc(var(--cx) * 1%) calc(var(--cy) * 1%), var(--blue-1) 0%, var(--blue-2) 100%);
   clip-path:circle(calc(var(--f) * 150vmax) at calc(var(--cx) * 1%) calc(var(--cy) * 1%));
 }
 
@@ -263,8 +265,8 @@ button{ font:inherit; background:none; border:none; cursor:pointer; color:inheri
 .bc-brand{ position:absolute; z-index:7; top:clamp(20px,3.4vh,34px); left:var(--gutter); display:flex; align-items:center; gap:10px; }
 /* the blue mark gets a cream pill once the stage turns blue */
 .bc-brand img{ height:40px; width:auto; box-sizing:content-box; padding:5px 8px; margin:-5px -8px; border-radius:100px; background:rgba(244,241,233,var(--f)); }
-.bc-brand-word{ font-family:var(--font-brand); font-weight:600; font-size:22px; line-height:1; padding-top:.12em; color:color-mix(in srgb, var(--cream) calc(var(--f) * 100%), var(--mmc-blue)); }
-.bc-brand-word b{ font-weight:800; color:var(--mmc-orange); }
+.bc-brand-word{ font-family:var(--font-display); font-weight:500; font-size:22px; line-height:1; letter-spacing:-.01em; color:color-mix(in srgb, var(--cream) calc(var(--f) * 100%), var(--mmc-blue)); }
+.bc-brand-word b{ font-weight:700; color:var(--mmc-orange); }
 .bc-eyebrow{
   position:absolute; z-index:4; left:var(--gutter); top:calc(50% - clamp(150px, 19vw, 300px) + 14px);
   display:flex; align-items:center; gap:10px; font-family:var(--font-mono); font-weight:600; font-size:12px;
@@ -411,8 +413,10 @@ button{ font:inherit; background:none; border:none; cursor:pointer; color:inheri
 .bc-sub{ max-width:540px; margin:26px auto 28px; font-size:clamp(14px,1.25vw,17px); line-height:1.55; opacity:clamp(0, calc(var(--h3) * 2 - .9), .85); }
 .bc-cta-row{ display:flex; justify-content:center; gap:14px; flex-wrap:wrap; opacity:clamp(0, calc(var(--h3) * 2.2 - 1.2), 1); }
 .bc-final .bc-h3{ pointer-events:auto; }
-.bc .bc-cta-row .btn--solid{ background:var(--acid); color:var(--ink); }
-.bc .bc-cta-row .btn--solid:hover{ background:var(--cream); }
+/* hero "Start your campaign": white text on orange; on hover the button
+   turns cream, so the text switches back to ink to stay readable */
+.bc .bc-cta-row .btn--solid{ background:var(--acid); color:#fff; }
+.bc .bc-cta-row .btn--solid:hover{ background:var(--cream); color:var(--ink); }
 
 /* volume meter — doubles as the scroll cue */
 .bc-vol{
@@ -496,8 +500,9 @@ button{ font:inherit; background:none; border:none; cursor:pointer; color:inheri
   position:relative; z-index:2; padding:20px 22px 24px;
   background:linear-gradient(to top, rgba(10,16,23,.9), rgba(10,16,23,0) 75%);
 }
-.manifesto-tag{ font-family:var(--font-mono); font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--acid); display:block; margin-bottom:8px; }
-.manifesto-caption{ font-family:var(--font-display); text-transform:uppercase; color:var(--paper); font-size:clamp(17px,2.1vw,25px); line-height:1.12; }
+/* deliberate weight contrast: small label bold, big line regular */
+.manifesto-tag{ font-family:var(--font-mono); font-weight:700; font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--acid); display:block; margin-bottom:8px; }
+.manifesto-caption{ font-family:var(--font-display); font-weight:400; text-transform:uppercase; color:var(--paper); font-size:clamp(17px,2.1vw,25px); line-height:1.12; }
 .manifesto-final{
   position:absolute; inset:0; z-index:3; display:flex; align-items:center; justify-content:center;
   text-align:center; padding:0 var(--gutter); max-width:1000px; margin:0 auto;
@@ -698,6 +703,9 @@ button{ font:inherit; background:none; border:none; cursor:pointer; color:inheri
    Why MMC
    ============================================================= */
 .why{ padding:0 var(--gutter) 100px; background:var(--paper); }
+/* .why already pads the sides, so its section head drops its own side
+   padding to line up with the card grid */
+.why > .section-head{ padding-left:0; padding-right:0; }
 .why-grid{ max-width:var(--container); margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line-light); border:1px solid var(--line-light); }
 .why-card{ background:var(--paper); padding:36px 26px; display:flex; flex-direction:column; gap:16px; }
 .icon-badge-mini{ width:52px; height:52px; border-radius:50%; background:var(--signal); display:flex; align-items:center; justify-content:center; }
@@ -909,18 +917,21 @@ button{ font:inherit; background:none; border:none; cursor:pointer; color:inheri
   .contact-blob--a, .contact-blob--b{ translate:none; transition:none; }
 }
 
-/* Footer brand lockup — logo mark + wordmark set in the logo's own rounded
-   face (Baloo 2, same as the preloader) and the logo's two colours:
-   "MakeMy" in the mark's blue, "Campaign" in the bold orange. */
+/* Footer brand lockup — logo mark + wordmark in Poppins (same as the
+   preloader and hero lockup), with the logo's light/bold split and two
+   colours: "MakeMy" medium in the mark's blue, "Campaign" bold orange. */
 .contact-mark{ display:inline-flex; align-items:center; gap:14px; margin:0 0 40px; }
 .contact-mark-logo{ height:58px; width:auto; transition:transform .5s var(--ease); }
 .contact-mark:hover .contact-mark-logo{ transform:rotate(-6deg) scale(1.05); }
-.contact-mark-word{ font-family:var(--font-brand); font-weight:600; font-size:clamp(26px,2.7vw,34px); line-height:1; letter-spacing:-.005em; text-transform:none; color:var(--mmc-blue); padding-top:.12em; }
-.contact-mark-accent{ font-weight:800; color:var(--mmc-orange); }
+.contact-mark-word{ font-family:var(--font-display); font-weight:500; font-size:clamp(26px,2.7vw,34px); line-height:1; letter-spacing:-.01em; text-transform:none; color:var(--mmc-blue); }
+.contact-mark-accent{ font-weight:700; color:var(--mmc-orange); }
 
 .contact-hero-row{ display:flex; justify-content:space-between; align-items:flex-end; gap:40px; flex-wrap:wrap; padding-bottom:48px; border-bottom:1px solid var(--line-light); }
 .contact-hero{ max-width:640px; }
 .contact-headline{ font-size:clamp(42px,6.8vw,92px); line-height:.98; margin:0 0 32px; }
+/* subhead under the closing headline: same Poppins as the footer type,
+   regular weight and muted so the headline stays the hero */
+.contact-sub{ font-family:var(--font-display); font-weight:400; font-size:clamp(17px,1.7vw,22px); line-height:1.35; color:var(--ink); opacity:.62; margin:-14px 0 30px; }
 .contact-cta{ gap:10px; }
 .contact-cta-arrow{ display:inline-block; transition:transform .22s var(--ease); }
 .contact-cta:hover .contact-cta-arrow{ transform:translateX(4px); }
@@ -1212,7 +1223,7 @@ html.nav-open{ overflow:hidden; }
 .wf-card-logo--round{ padding:3px; border-radius:50%; }
 .wf-card-logo--round img{ height:50px; }
 .wf-card-body{ position:absolute; z-index:2; left:18px; right:18px; bottom:16px; display:flex; flex-direction:column; gap:5px; }
-.wf-card-tag{ font-family:var(--font-mono); font-weight:600; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:#FF8A5C; }
+.wf-card-tag{ font-family:var(--font-mono); font-weight:600; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--acid); }
 .wf-card-title{ font-family:var(--font-display); font-weight:700; font-size:clamp(17px,1.7vw,24px); line-height:1.12; }
 @media (max-width:767px){
   .wf-card-logo{ top:8px; right:8px; padding:4px 7px; border-radius:8px; }
