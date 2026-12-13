@@ -235,22 +235,23 @@
         <!-- Every card is the shared 4:5 .media-card (style.css). Photos fill it;
              9:16 reels sit whole inside it over a pre-blurred still of the same
              reel (.media-card-backdrop, a <1 KB image — no second video).
-             Reel videos load only when the section nears the viewport (data-src,
-             see main.js) and play only while on screen; tap the speaker to hear one. -->
+             When the section nears the viewport each reel gets a real poster
+             frame (data-poster) and its metadata (data-src, see main.js); a reel
+             buffers fully and plays only while on screen; tap the speaker to hear one. -->
         <div class="filmstrip-track" id="filmstripTrack">
           <div class="filmstrip-tile media-card media-card--reel">
             <img class="media-card-backdrop" src="assets/showpiece/backdrops/veena-group.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-            <video class="media-card-media" data-src="assets/showpiece/veena-group.mp4" muted loop playsinline preload="none" aria-label="Veena Group reel by MakeMyCampaign"></video>
+            <video class="media-card-media" data-src="assets/showpiece/veena-group.mp4" data-poster="assets/showpiece/posters/veena-group.webp" muted loop playsinline preload="none" aria-label="Veena Group reel by MakeMyCampaign"></video>
             <button class="filmstrip-sound" type="button" aria-label="Unmute video" aria-pressed="false"><svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 8.5l5 7M21.5 8.5l-5 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M15.5 9a4 4 0 0 1 0 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M18 6.5a8 8 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button>
           </div>
           <div class="filmstrip-tile media-card media-card--reel">
             <img class="media-card-backdrop" src="assets/showpiece/backdrops/sammer-dalwai-raj-shamani.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-            <video class="media-card-media" data-src="assets/showpiece/sammer-dalwai-raj-shamani.mp4" muted loop playsinline preload="none" aria-label="Reel with Dr. Samir H Dalwai and Raj Shamani"></video>
+            <video class="media-card-media" data-src="assets/showpiece/sammer-dalwai-raj-shamani.mp4" data-poster="assets/showpiece/posters/sammer-dalwai-raj-shamani.webp" muted loop playsinline preload="none" aria-label="Reel with Dr. Samir H Dalwai and Raj Shamani"></video>
             <button class="filmstrip-sound" type="button" aria-label="Unmute video" aria-pressed="false"><svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 8.5l5 7M21.5 8.5l-5 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M15.5 9a4 4 0 0 1 0 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M18 6.5a8 8 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button>
           </div>
           <div class="filmstrip-tile media-card media-card--reel">
             <img class="media-card-backdrop" src="assets/showpiece/backdrops/nmc-kumbh.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-            <video class="media-card-media" data-src="assets/showpiece/nmc-kumbh.mp4" muted loop playsinline preload="none" aria-label="Nashik Municipal Corporation Kumbh reel"></video>
+            <video class="media-card-media" data-src="assets/showpiece/nmc-kumbh.mp4" data-poster="assets/showpiece/posters/nmc-kumbh.webp" muted loop playsinline preload="none" aria-label="Nashik Municipal Corporation Kumbh reel"></video>
             <button class="filmstrip-sound" type="button" aria-label="Unmute video" aria-pressed="false"><svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 8.5l5 7M21.5 8.5l-5 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M15.5 9a4 4 0 0 1 0 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M18 6.5a8 8 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button>
           </div>
           <div class="filmstrip-tile media-card media-card--photo">
@@ -261,7 +262,7 @@
           </div>
           <div class="filmstrip-tile media-card media-card--reel">
             <img class="media-card-backdrop" src="assets/showpiece/backdrops/tmkoc-mmc.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-            <video class="media-card-media" data-src="assets/showpiece/tmkoc-mmc.mp4" muted loop playsinline preload="none" aria-label="Taarak Mehta Ka Ooltah Chashmah reel by MakeMyCampaign"></video>
+            <video class="media-card-media" data-src="assets/showpiece/tmkoc-mmc.mp4" data-poster="assets/showpiece/posters/tmkoc-mmc.webp" muted loop playsinline preload="none" aria-label="Taarak Mehta Ka Ooltah Chashmah reel by MakeMyCampaign"></video>
             <button class="filmstrip-sound" type="button" aria-label="Unmute video" aria-pressed="false"><svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 8.5l5 7M21.5 8.5l-5 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M15.5 9a4 4 0 0 1 0 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M18 6.5a8 8 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button>
           </div>
           <div class="filmstrip-tile media-card media-card--photo media-card--focus-top">

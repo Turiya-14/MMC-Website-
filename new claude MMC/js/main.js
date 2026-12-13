@@ -704,19 +704,31 @@
   }
 
   /* ---------------------------------------------------------
-     Showpiece reels ("We build brands." filmstrip): the videos are
-     heavy, so each one gets its src only once the section is within
-     ~1.5 screens, plays only while its tile is on screen, and pauses
-     when it leaves. Reduced-motion visitors get a still first frame
-     until they press the speaker. Only one reel has sound at a time.
+     Showpiece reels ("We build brands." filmstrip): once the section
+     is within ~1.5 screens every reel gets its poster (a real frame,
+     so a card is never an empty box) and its src with
+     preload="metadata" (a few KB each). A reel only buffers fully when
+     its tile is actually on screen, so the visible reels get the
+     bandwidth instead of all four clips downloading at once (on a slow
+     connection that left the visible cards blank for many seconds).
+     Each plays only while on screen and pauses when it leaves.
+     Reduced-motion visitors see the poster until they press the
+     speaker. Only one reel has sound at a time.
      --------------------------------------------------------- */
   var reelVideos = Array.prototype.slice.call(document.querySelectorAll('.filmstrip-tile video[data-src]'));
   if (reelVideos.length){
-    var loadReel = function(v){
+    // poster + metadata only
+    var primeReel = function(v){
+      var poster = v.getAttribute('data-poster');
+      if (poster && !v.getAttribute('poster')) v.poster = poster;
       if (v.getAttribute('src')) return;
+      v.preload = 'metadata';
       v.src = v.getAttribute('data-src');
-      v.preload = 'auto';
-      v.load();
+    };
+    // full buffering, for a reel that is on screen (or unmuted)
+    var loadReel = function(v){
+      primeReel(v);
+      if (v.preload !== 'auto') v.preload = 'auto';
     };
     var setReelSound = function(v, on){
       v.muted = !on;
@@ -730,7 +742,7 @@
     if ('IntersectionObserver' in window){
       var reelLoadObs = new IntersectionObserver(function(entries){
         if (entries.some(function(en){ return en.isIntersecting; })){
-          reelVideos.forEach(loadReel);
+          reelVideos.forEach(primeReel);
           reelLoadObs.disconnect();
         }
       }, { rootMargin:'150% 0px' });
@@ -740,8 +752,12 @@
         entries.forEach(function(en){
           var v = en.target;
           if (en.isIntersecting){
-            loadReel(v);
-            if (!prefersReduced || !v.muted) v.play().catch(function(){});
+            if (!prefersReduced || !v.muted){
+              loadReel(v);
+              v.play().catch(function(){});
+            } else {
+              primeReel(v);
+            }
           } else {
             v.pause();
           }
