@@ -426,7 +426,7 @@
           // that added a second, independent lag, so the orbit kept
           // drifting/rotating for a beat after the wheel stopped instead
           // of tracking the scrollbar directly. That's what read as the
-          // panels ("We run the panel." / "We book the outdoor.") feeling
+          // panels ("We run the broadcasts." / "We book the outdoor.") feeling
           // laggy/unsmooth.
           scrub: true,
           onRefresh: layoutRing,
