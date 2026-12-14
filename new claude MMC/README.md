@@ -27,7 +27,7 @@ test/check.js           Playwright smoke test (screenshots + console-error check
 - **Logo** — the real MMC logo now lives on the site: hero watermark, both legal pages, and the favicon (`favicon.ico` + `assets/favicon/`, generated from `assets/logo/mark-1000.png`). Palette pulled directly from it: signal blue (`#2E6CB0`) + acid orange (`#E2762F`) on a near-black ink background and warm paper cream.
 - **Type** — Poppins (display headlines + tracked uppercase UI labels) + Inter (body copy).
 - **Contact** — real details are live in the footer on every page (there is no top header — the footer link row is the site nav):
-  - Phone: `+91 88885 33422` and `+91 70202 62435` (`tel:` links)
+  - Phone: `+91 88885 33422` and `+91 98504 43750` (`tel:` links)
   - Email: `business@makemycampaign.co.in` (`mailto:` link)
   - Instagram: [instagram.com/makemycampaignn](https://www.instagram.com/makemycampaignn)
   - HQ: Priyadarshan Baglow, Manik Nagar, Nashik, Maharashtra 422005 — with branches in **Thane** and **Goa**. The whole site is written to reflect all three locations, not Nashik alone.
