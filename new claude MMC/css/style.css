@@ -932,6 +932,7 @@ button{ font:inherit; background:none; border:none; cursor:pointer; color:inheri
 /* subhead under the closing headline: same Poppins as the footer type,
    regular weight and muted so the headline stays the hero */
 .contact-sub{ font-family:var(--font-display); font-weight:400; font-size:clamp(17px,1.7vw,22px); line-height:1.35; color:var(--ink); opacity:.62; margin:-14px 0 30px; }
+.contact-cta, .contact-cta:hover{ color:#fff; }
 .contact-cta{ gap:10px; }
 .contact-cta-arrow{ display:inline-block; transition:transform .22s var(--ease); }
 .contact-cta:hover .contact-cta-arrow{ transform:translateX(4px); }
