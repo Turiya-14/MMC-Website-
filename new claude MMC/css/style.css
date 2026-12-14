@@ -1255,6 +1255,12 @@ html.nav-open{ overflow:hidden; }
 .workfolio-grid .wf-card:nth-child(12){ grid-column:span 3; grid-row:span 3; }
 .workfolio-grid .wf-card:nth-child(13){ grid-column:span 6; grid-row:span 3; }
 .workfolio-grid .wf-card:nth-child(14){ grid-column:span 3; grid-row:span 3; }
+/* While there are exactly 5 clients, card 4 takes half its usual width so
+   card 5 sits beside it: one tall card + a 2x2 block, no gap. Drops out on
+   its own once a 6th card is added. */
+@media (min-width:1200px){
+  .workfolio-grid .wf-card:nth-child(4):nth-last-child(2){ grid-column:span 4; }
+}
 
 /* Tablet — reorganised into a 4-track (visually 2-column) composition */
 @media (max-width:1199px){
