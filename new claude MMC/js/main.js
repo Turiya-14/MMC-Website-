@@ -259,7 +259,7 @@
       requestAnimationFrame(animCursor);
     })();
 
-    document.querySelectorAll('a, button, .service-row').forEach(function(el){
+    document.querySelectorAll('a, button, .service-row, .youtube-selector > summary').forEach(function(el){
       el.addEventListener('mouseenter', function(){ cursor.classList.add('is-active'); });
       el.addEventListener('mouseleave', function(){ cursor.classList.remove('is-active'); });
     });
@@ -778,6 +778,24 @@
         reelVideos.forEach(function(o){ if (o !== v && !o.muted) setReelSound(o, false); });
         setReelSound(v, turnOn);
         if (turnOn){ loadReel(v); v.play().catch(function(){}); }
+      });
+    });
+  }
+
+  /* Footer YouTube disclosure: native toggle, plus outside-click/Escape dismissal. */
+  var youtubeSelectors = document.querySelectorAll('.youtube-selector');
+  if (youtubeSelectors.length){
+    document.addEventListener('click', function(e){
+      youtubeSelectors.forEach(function(selector){
+        if (selector.open && !selector.contains(e.target)) selector.open = false;
+      });
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key !== 'Escape') return;
+      youtubeSelectors.forEach(function(selector){
+        if (!selector.open) return;
+        selector.open = false;
+        selector.querySelector('summary').focus();
       });
     });
   }

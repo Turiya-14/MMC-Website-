@@ -983,6 +983,29 @@ button{ font:inherit; background:none; border:none; cursor:pointer; color:inheri
 }
 .social-icon svg{ width:26px; height:26px; }
 .social-icon:hover{ opacity:1; border-color:var(--acid); background:rgba(240,90,42,.08); transform:translateY(-2px); }
+/* Footer YouTube channel selector */
+.youtube-selector{ position:relative; flex:none; }
+.youtube-selector[open]{ z-index:4; }
+.youtube-selector > summary{ list-style:none; cursor:pointer; }
+.youtube-selector > summary::-webkit-details-marker{ display:none; }
+.has-cursor .youtube-selector > summary{ cursor:none; }
+.youtube-selector[open] > summary{ opacity:1; border-color:var(--acid); background:rgba(240,90,42,.08); }
+.youtube-selector > summary:focus-visible, .youtube-options a:focus-visible{
+  outline:2px solid var(--signal-dim); outline-offset:3px;
+}
+.youtube-options{
+  position:absolute; bottom:calc(100% + 10px); left:50%; transform:translateX(-50%);
+  width:214px; max-width:calc(100vw - 40px); padding:6px;
+  background:var(--paper); border:1px solid var(--line-light); border-radius:12px;
+  box-shadow:0 12px 32px rgba(10,16,23,.18);
+}
+.youtube-selector:not([open]) .youtube-options{ display:none; }
+.youtube-options a{
+  display:block; padding:12px 14px; border-radius:7px; font-size:14px;
+  font-weight:600; line-height:1.4; color:var(--ink);
+}
+.youtube-options a:hover, .youtube-options a:focus-visible{ background:rgba(240,90,42,.1); }
+
 .contact-legal{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-top:24px; font-family:var(--font-mono); font-size:11px; color:var(--ink); opacity:.55; }
 .legal-links{ display:flex; gap:20px; }
 
