@@ -27,12 +27,12 @@ test/check.js           Playwright smoke test (screenshots + console-error check
 - **Logo** — the real MMC logo now lives on the site: hero watermark, both legal pages, and the favicon (`favicon.ico` + `assets/favicon/`, generated from `assets/logo/mark-1000.png`). Palette pulled directly from it: signal blue (`#2E6CB0`) + acid orange (`#E2762F`) on a near-black ink background and warm paper cream.
 - **Type** — Poppins (display headlines + tracked uppercase UI labels) + Inter (body copy).
 - **Contact** — real details are live in the footer on every page (there is no top header — the footer link row is the site nav):
-  - Phone: `+91 88885 33422` and `+91 98504 43750` (`tel:` links)
+  - Phone: `+91 97665 33422` and `+91 98504 43750` (`tel:` links)
   - Email: `business@makemycampaign.co.in` (`mailto:` link)
   - Instagram: [instagram.com/makemycampaign.in](https://www.instagram.com/makemycampaign.in)
   - HQ: Priyadarshan Baglow, Manik Nagar, Nashik, Maharashtra 422005 — with branches in **Thane** and **Goa**. The whole site is written to reflect all three locations, not Nashik alone.
 - **Real imagery** — 3 real creatives verified and sourced from MMC's own Instagram: two Goa Assembly Elections campaign posters (shown in the showpiece filmstrip and the Elections → Political Campaigns lightbox) and the WhatsApp/CPaaS broadcast graphic (showpiece filmstrip + "Latest" grid).
-- **Contact form** — the "Start Your Campaign" buttons open an on-page modal; submitting it compiles the form into a WhatsApp click-to-chat link (`wa.me/918888533422`) instead of posting anywhere, so no backend is required.
+- **Contact form** — the "Start Your Campaign" buttons open an on-page modal; submitting it compiles the form into a WhatsApp click-to-chat link (`wa.me/919766533422`) instead of posting anywhere, so no backend is required.
 - **Elections vertical** — the three pillars (Political / Corporate / Institutional) are buttons that open a lightbox gallery per track. Political is populated with the two real Goa creatives; Corporate and Institutional show an honest "coming soon" state until real case studies are supplied.
 
 ## What's still placeholder
