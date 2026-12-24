@@ -782,9 +782,35 @@
     });
   }
 
-  /* Footer YouTube disclosure: native toggle, plus outside-click/Escape dismissal. */
+  /* Footer YouTube disclosure: native toggle, plus outside-click/Escape dismissal.
+     On open, nudge the card sideways (--yt-shift) so it never runs off-screen;
+     the pointer stays aimed at the icon. */
   var youtubeSelectors = document.querySelectorAll('.youtube-selector');
   if (youtubeSelectors.length){
+    var fitYoutubeMenu = function(selector){
+      var menu = selector.querySelector('.yt-menu');
+      if (!menu) return;
+      /* measure from the icon, not the card: the card's pop-in scale would skew it */
+      var s = selector.querySelector('summary').getBoundingClientRect();
+      var w = menu.offsetWidth, left = s.left + s.width / 2 - w / 2, right = left + w;
+      var pad = 12, vw = document.documentElement.clientWidth, shift = 0;
+      if (left < pad) shift = pad - left;
+      else if (right > vw - pad) shift = (vw - pad) - right;
+      menu.style.setProperty('--yt-shift', Math.round(shift) + 'px');
+    };
+    youtubeSelectors.forEach(function(selector){
+      selector.addEventListener('toggle', function(){
+        if (selector.open) fitYoutubeMenu(selector);
+        var anyOpen = Array.prototype.some.call(youtubeSelectors, function(s){ return s.open; });
+        document.documentElement.classList.toggle('yt-open', anyOpen);
+      });
+      selector.querySelectorAll('.yt-channel').forEach(function(link){
+        link.addEventListener('click', function(){ selector.open = false; });
+      });
+    });
+    window.addEventListener('resize', function(){
+      youtubeSelectors.forEach(function(selector){ if (selector.open) fitYoutubeMenu(selector); });
+    });
     document.addEventListener('click', function(e){
       youtubeSelectors.forEach(function(selector){
         if (selector.open && !selector.contains(e.target)) selector.open = false;

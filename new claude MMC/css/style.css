@@ -983,28 +983,80 @@ button{ font:inherit; background:none; border:none; cursor:pointer; color:inheri
 }
 .social-icon svg{ width:26px; height:26px; }
 .social-icon:hover{ opacity:1; border-color:var(--acid); background:rgba(240,90,42,.08); transform:translateY(-2px); }
-/* Footer YouTube channel selector */
+/* Footer YouTube channel picker: the YouTube icon opens a small card that
+   floats above it, one row per channel (avatar, name, handle, arrow). */
 .youtube-selector{ position:relative; flex:none; }
-.youtube-selector[open]{ z-index:4; }
+.youtube-selector[open]{ z-index:6; }
 .youtube-selector > summary{ list-style:none; cursor:pointer; }
 .youtube-selector > summary::-webkit-details-marker{ display:none; }
-.has-cursor .youtube-selector > summary{ cursor:none; }
-.youtube-selector[open] > summary{ opacity:1; border-color:var(--acid); background:rgba(240,90,42,.08); }
-.youtube-selector > summary:focus-visible, .youtube-options a:focus-visible{
+.has-cursor .youtube-selector > summary,
+.has-cursor .yt-channel{ cursor:none; }
+.youtube-selector[open] > summary{ opacity:1; color:var(--acid); border-color:var(--acid); background:rgba(240,90,42,.08); transform:translateY(-2px); }
+.youtube-selector > summary:focus-visible, .yt-channel:focus-visible{
   outline:2px solid var(--signal-dim); outline-offset:3px;
 }
-.youtube-options{
-  position:absolute; bottom:calc(100% + 10px); left:50%; transform:translateX(-50%);
-  width:214px; max-width:calc(100vw - 40px); padding:6px;
-  background:var(--paper); border:1px solid var(--line-light); border-radius:12px;
-  box-shadow:0 12px 32px rgba(10,16,23,.18);
+.yt-menu{
+  --yt-shift:0px;
+  position:absolute; bottom:calc(100% + 16px); left:50%;
+  translate:calc(-50% + var(--yt-shift)) 0;
+  width:min(300px, calc(100vw - 32px)); padding:14px 10px 10px;
+  background:#fff; border:1px solid rgba(10,16,23,.08); border-radius:20px;
+  box-shadow:0 1px 2px rgba(10,16,23,.06), 0 24px 48px -18px rgba(10,16,23,.32);
+  transform-origin:calc(50% - var(--yt-shift)) calc(100% + 12px);
 }
-.youtube-selector:not([open]) .youtube-options{ display:none; }
-.youtube-options a{
-  display:block; padding:12px 14px; border-radius:7px; font-size:14px;
-  font-weight:600; line-height:1.4; color:var(--ink);
+.youtube-selector:not([open]) .yt-menu{ display:none; }
+.youtube-selector[open] .yt-menu{ animation:yt-pop .34s var(--ease) both; }
+/* little pointer down to the icon */
+.yt-menu::after{
+  content:''; position:absolute; top:100%; left:calc(50% - var(--yt-shift));
+  width:14px; height:14px; margin:-7px 0 0 -7px; background:#fff;
+  border-right:1px solid rgba(10,16,23,.08); border-bottom:1px solid rgba(10,16,23,.08);
+  border-bottom-right-radius:3px; transform:rotate(45deg);
 }
-.youtube-options a:hover, .youtube-options a:focus-visible{ background:rgba(240,90,42,.1); }
+.yt-menu-title{
+  display:flex; align-items:center; gap:8px; margin:0 8px 10px;
+  font-family:var(--font-display); font-size:11px; font-weight:600;
+  letter-spacing:.12em; text-transform:uppercase; color:rgba(10,16,23,.55);
+}
+.yt-menu-logo{ position:relative; flex:none; width:18px; height:13px; border-radius:4px; background:#FF0033; }
+.yt-menu-logo::after{
+  content:''; position:absolute; left:7px; top:3.5px; width:5px; height:6px;
+  background:#fff; clip-path:polygon(0 0, 100% 50%, 0 100%);
+}
+.yt-menu-list{ display:flex; flex-direction:column; gap:4px; }
+.yt-channel{
+  display:flex; align-items:center; gap:12px; padding:10px; border-radius:14px;
+  color:var(--ink); transition:background .2s, transform .25s var(--ease);
+}
+.youtube-selector[open] .yt-channel{ animation:yt-row .4s var(--ease) both; }
+.youtube-selector[open] .yt-channel:nth-child(2){ animation-delay:.05s; }
+.yt-channel-avatar{
+  flex:none; width:44px; height:44px; border-radius:50%; object-fit:cover;
+  box-shadow:0 0 0 1px rgba(10,16,23,.1); transition:transform .3s var(--ease);
+}
+.yt-channel-text{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.yt-channel-name{ font-family:var(--font-display); font-size:15px; font-weight:600; line-height:1.2; }
+.yt-channel-handle{ font-size:12.5px; line-height:1.2; opacity:.55; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.yt-channel-go{
+  flex:none; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:var(--paper); color:var(--ink); transition:background .2s, color .2s, transform .25s var(--ease);
+}
+.yt-channel-go svg{ width:14px; height:14px; }
+.yt-channel:hover, .yt-channel:focus-visible{ background:var(--paper); }
+.yt-channel:hover .yt-channel-avatar{ transform:scale(1.06) rotate(-4deg); }
+.yt-channel:hover .yt-channel-go, .yt-channel:focus-visible .yt-channel-go{ background:var(--acid); color:#fff; transform:rotate(45deg) scale(1.05); }
+@keyframes yt-pop{
+  from{ opacity:0; transform:translateY(10px) scale(.94); }
+  to{ opacity:1; transform:none; }
+}
+@keyframes yt-row{
+  from{ opacity:0; transform:translateY(6px); }
+  to{ opacity:1; transform:none; }
+}
+@media (prefers-reduced-motion: reduce){
+  .youtube-selector[open] .yt-menu, .youtube-selector[open] .yt-channel{ animation:none; }
+  .yt-channel, .yt-channel-avatar, .yt-channel-go{ transition:none; }
+}
 
 .contact-legal{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-top:24px; font-family:var(--font-mono); font-size:11px; color:var(--ink); opacity:.55; }
 .legal-links{ display:flex; gap:20px; }
@@ -1061,6 +1113,8 @@ button{ font:inherit; background:none; border:none; cursor:pointer; color:inheri
   transition:opacity .3s var(--ease), transform .3s var(--ease);
 }
 .to-top.is-visible{ opacity:1; pointer-events:auto; transform:translateY(0); }
+/* step aside while the footer YouTube picker is open, so it never covers the card */
+html.yt-open .to-top.is-visible{ opacity:0; pointer-events:none; transform:translateY(20px); }
 
 /* =============================================================
    Quick nav — full-screen overlay menu (replaces the old sticky
