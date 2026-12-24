@@ -407,7 +407,7 @@ button{ font:inherit; background:none; border:none; cursor:pointer; color:inheri
   position:absolute; z-index:6; left:50%; top:50%; transform:translate(-50%,-50%);
   width:min(92vw, 980px); text-align:center; color:var(--cream); pointer-events:none;
 }
-.bc-h3-title{ font-family:var(--font-brand); font-weight:800; font-size:clamp(58px, min(9.6vw, 15.5vh), 156px); line-height:.86; letter-spacing:-.025em; }
+.bc-h3-title{ font-family:var(--font-display); font-weight:700; font-size:clamp(54px, min(8.8vw, 14.5vh), 144px); line-height:1; letter-spacing:-.035em; }
 .bc-h3 .bc-line > span{ display:inline-block; }
 .bc-h3 .bc-line:nth-child(1) > span{ transform:translateY(calc((1 - clamp(0, var(--h3) * 1.6, 1)) * 115%)); }
 .bc-h3 .bc-line:nth-child(2) > span{ position:relative; display:inline-block; transform:translateY(calc((1 - clamp(0, var(--h3) * 1.6 - .45, 1)) * 115%)); }
