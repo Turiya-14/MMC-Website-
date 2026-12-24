@@ -263,8 +263,11 @@ button{ font:inherit; background:none; border:none; cursor:pointer; color:inheri
 
 /* top-left lockup + eyebrow */
 .bc-brand{ position:absolute; z-index:7; top:clamp(20px,3.4vh,34px); left:var(--gutter); display:flex; align-items:center; gap:10px; }
-/* the blue mark gets a cream pill once the stage turns blue */
-.bc-brand img{ height:40px; width:auto; box-sizing:content-box; padding:5px 8px; margin:-5px -8px; border-radius:100px; background:rgba(244,241,233,var(--f)); }
+/* the colour mark cross-fades to the white mark as the stage turns blue */
+.bc-brand-mark{ position:relative; display:block; flex:none; }
+.bc-brand-mark img{ display:block; height:40px; width:auto; }
+.bc-brand-mark--color{ opacity:calc(1 - var(--f)); }
+.bc-brand-mark--white{ position:absolute; top:0; left:0; opacity:var(--f); }
 .bc-brand-word{ font-family:var(--font-display); font-weight:500; font-size:22px; line-height:1; letter-spacing:-.01em; color:color-mix(in srgb, var(--cream) calc(var(--f) * 100%), var(--mmc-blue)); }
 .bc-brand-word b{ font-weight:700; color:var(--mmc-orange); }
 .bc-eyebrow{
@@ -446,7 +449,7 @@ button{ font:inherit; background:none; border:none; cursor:pointer; color:inheri
 /* phones: megaphone sits under the headline in scene 1; fewer, smaller cards */
 @media (max-width:760px){
   .bc{ --cx0:58; --cy0:70; --cx1:50; --cy1:47; --core:min(64vw, 330px); }
-  .bc-brand img{ height:32px; }
+  .bc-brand-mark img{ height:32px; }
   .bc-brand-word{ font-size:19px; }
   .bc-eyebrow{ top:calc(50% - 31vh + 10px); font-size:10px; letter-spacing:.08em; }
   .bc-h1{ top:calc(50% - 25vh); transform:none; font-size:clamp(54px, 17vw, 96px); }
