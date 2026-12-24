@@ -697,7 +697,7 @@
       if (fd.get('service')) lines.push('Interested in: ' + fd.get('service'));
       if (fd.get('message')) lines.push('Message: ' + fd.get('message'));
       var text = encodeURIComponent(lines.join('\n'));
-      window.open('https://wa.me/918888533422?text=' + text, '_blank', 'noopener');
+      window.open('https://wa.me/919766533422?text=' + text, '_blank', 'noopener');
       closeModal();
       contactForm.reset();
     });
