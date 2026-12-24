@@ -279,8 +279,8 @@ button{ font:inherit; background:none; border:none; cursor:pointer; color:inheri
 /* scene-1 headline */
 .bc-h1{
   position:absolute; z-index:4; left:var(--gutter); top:50%; transform:translateY(-50%);
-  font-family:var(--font-brand); font-weight:800; font-size:clamp(60px, 10.6vw, 172px);
-  line-height:.86; letter-spacing:-.025em; color:var(--ink); pointer-events:none;
+  font-family:var(--font-display); font-weight:700; font-size:clamp(56px, 9.6vw, 156px);
+  line-height:1; letter-spacing:-.035em; color:var(--ink); pointer-events:none;
 }
 .bc-line{ display:block; overflow:hidden; padding:.04em .02em .1em; margin-bottom:-.08em; }
 .bc-line > span{ display:block; }
@@ -452,7 +452,7 @@ button{ font:inherit; background:none; border:none; cursor:pointer; color:inheri
   .bc-brand-mark img{ height:32px; }
   .bc-brand-word{ font-size:19px; }
   .bc-eyebrow{ top:calc(50% - 31vh + 10px); font-size:10px; letter-spacing:.08em; }
-  .bc-h1{ top:calc(50% - 25vh); transform:none; font-size:clamp(54px, 17vw, 96px); }
+  .bc-h1{ top:calc(50% - 25vh); transform:none; font-size:clamp(50px, 15vw, 88px); }
   .bc-card{ --k:.6; }
   .bc-card--board, .bc-card--paper{ display:none; }
   /* keep the middle band clear for the final headline: two cards up top,
